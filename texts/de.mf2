@@ -1,0 +1,4 @@
+# Wörter des Marktplatz-Programms (Unicode MessageFormat 2), ein Eintrag je Schlüssel in forms/. Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+marketplace-title = FreeSynergy Marktplatz
+marketplace-empty-title = Nichts zurückgehalten
+marketplace-empty-text = Wird Bestand für eine Bestellung zurückgehalten, erscheint er hier.

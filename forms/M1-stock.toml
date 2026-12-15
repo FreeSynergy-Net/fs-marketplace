@@ -1,0 +1,73 @@
+# forms description of the frontend "marketplace-stock": ONE reservation of stock (single-record@1.2.0 of the module resource) with its release action.
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 15.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-draw/forms/D1-drawing.toml (TP-6, slice M1 of CUT-test-programs-recipes-marketplace).
+# Commands are the keys of the module resource: resource.stock.held (read), resource.stock.release. A release of nothing is unknown-record 404 and reads as "nothing held".
+# Words are text objects in texts/ (en, de).
+# UNVERIFIED against the real block catalog (not run yet): the page layout and the block names below: card in CHECKLIST.md.
+schema = 4
+kind = "frontend"
+id = "marketplace-stock"
+extends = "net.freesynergy.Marketplace"
+exec = "fs-forms-run"
+title = "marketplace-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "resource@>=0.1.0, <0.2.0"
+
+# Source 1: one reservation (key, item, amount, from, until).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "resource@>=0.1.0, <0.2.0"
+type = "StockHold"
+scope = "single-record"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:stock"
+page = "stock"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:stock/main"
+at = "main"
+block = "record"
+source = 1
+
+[[page.place]]
+elem = "block:stock/empty"
+at = "empty"
+block = "empty-state"
+title = "marketplace-empty-title"
+text = "marketplace-empty-text"
+
+[[page.place]]
+elem = "block:stock/partial"
+at = "partial"
+block = "partial-notice"
+
+# The action of the form: give the held stock back.
+[[action]]
+elem = "action:release"
+at = "block:stock/main"
+trigger = "release-requested"
+source = 1
+command = "resource.stock.release"
+
+[[view]]
+elem = "view:stock"
+view = "record"
+
+# Sample data: the module resource ships none yet (card); this window only points to it once it does.
+[sample]
+seed = 46
+anchor = { month = "2026-12", zone = "Europe/Berlin" }

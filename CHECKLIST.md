@@ -1,10 +1,17 @@
 # Checklist: fs-marketplace
 
-Idea: marketplace = a test program for product-group members, price and stock, 2D and 3D variants (zero code: Forms + manifest + texts + sample data).
+Idea: marketplace = a test program for product-group members, price and stock, 2D and 3D variants (zero code: Forms + manifest + texts + sample data). Slice M1 = one stock reservation, read and release.
 
 These are the open items for this repo.
 
-- [ ] TP-6: program description (Forms): 2D gallery, product page, member chooser, 3D view, price, stock, seller; sample data (3 shops, 20 products, 2 groups with members) - waits for TP-5 and the variants cut
-- [ ] licence files like the sibling repos
+- [ ] TP-6: the shop itself (Forms): 2D gallery, product page, member chooser, 3D view, price, stock, seller; sample data (3 shops, 20 products, 2 groups with members). Waits for TP-5 (proposal and agreement modules) and the variants cut; the kinds Product and ProductGroup (extend ResourceSpecification) are PLANNED in fs-module-resource, not built
+- [ ] fs-module-resource is not tagged (main 803a5062): pin its tag in scaffold.toml once there is one; until then the blueprint names the sha
+- [ ] Check M1 against the real block catalog: the form single-record@1.2.0 of the module and the blocks `record`, `empty-state`, `partial-notice`; the trigger name `release-requested` is a guess until the Forms side names it (owner: c2, forms)
+- [ ] Sample data: a fixed sample source in fs-module-resource, then replace the `[sample]` block by a `[[sample.set]]` pointing to it
+- [ ] fs-blueprint catalog knows the module `resource` and the capability `resource` (owner: c1)
+- [ ] The program opens as the command `fs-marketplace`: the starter must start `fs-forms-run` with this blueprint (owner: forms)
+- [ ] Add `[contract]` and `[ci]` blocks of scaffold.toml once the module contract has an id and the CI pin is chosen
+- [ ] Windows: the release caller builds the x86_64 MSI (data kind); confirm the smoke test starts it there
+- [x] licence files like the sibling repos (2026-12-15: LICENSE-APACHE/LICENSE-MIT copied)
 
 Prepared with the help of an AI assistant (Claude).

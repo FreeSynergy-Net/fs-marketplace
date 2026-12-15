@@ -1,0 +1,4 @@
+# Words of the marketplace program (Unicode MessageFormat 2), one entry per key used in forms/. Source of truth; `fs-release pack-texts` packs it.
+marketplace-title = FreeSynergy Marketplace
+marketplace-empty-title = Nothing held back
+marketplace-empty-text = When stock is held back for an order, it shows up here.

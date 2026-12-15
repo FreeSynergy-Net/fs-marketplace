@@ -1,0 +1,29 @@
+# Blueprint of fs-marketplace (schema 2). Description-only package (rule 12: a program holds descriptions only).
+# Slice M1 (15.12.2026): ONE reservation of stock shown with its release action. The shop itself (2D gallery, product page, member chooser, 3D view, price, seller) is TP-6 and waits for TP-5 and the variants cut; see CHECKLIST.md.
+schema = 2
+
+[program]
+name = "marketplace"
+version = "0.0.1"
+skeleton = "0.1.0"
+capability = "resource"
+categories = ["Office", "Network"]
+summary = { en = "A marketplace", de = "Ein Marktplatz" }
+description = { en = "See what is held back for an order and give it back.", de = "Sehen, was für eine Bestellung zurückgehalten ist, und es wieder freigeben." }
+
+# Stock: module resource (repo fs-module-resource, main 803a5062577f6d44552089378c4e0132bead574e, NOT tagged: reference by sha until a tag exists).
+# Contract resource 0.1.0, requires person >= 0.7.0. Capability keys used: resource.stock.hold, resource.stock.release, resource.stock.held.
+# Form single-record@1.2.0 (type StockHold; fields key, item, amount, from, until; action resource.stock.release). Legacy ids (resource.create ...) are not served.
+[[module]]
+name = "resource"
+kind = "standard"
+version = "0.0.1"
+
+[[type]]
+name = "StockHold"
+module = "resource"
+
+[[frontend]]
+standard = "marketplace-stock"
+layout = "forms/M1-stock.toml"
+covers = "all"
