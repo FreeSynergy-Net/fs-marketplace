@@ -15,3 +15,5 @@ These are the open items for this repo.
 - [x] licence files like the sibling repos (2026-12-15: LICENSE-APACHE/LICENSE-MIT copied)
 
 Prepared with the help of an AI assistant (Claude).
+- [ ] The `[[message]]` rows at the end of forms/M1-stock.toml copy texts/*.mf2 so the window shows words, not keys (16.12.2026); delete them when the host reads the text objects of `texts/` (owner: forms)
+- [ ] The source scope `urn:fs-sample:single-record@1.3.0:1` and the `[[sample.set]]` make the sample module serve one generated record (title lorem ipsum); once the module resource ships its own sample (StockHold) take its scope and drop the set; a real window asks for a record id, not this urn (owner: resource module / forms)

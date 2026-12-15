@@ -21,7 +21,7 @@ elem = "source:1"
 n = 1
 contract = "resource@>=0.1.0, <0.2.0"
 type = "StockHold"
-scope = "single-record"
+scope = "urn:fs-sample:single-record@1.3.0:1"
 
 [[menu]]
 elem = "menu:0"
@@ -67,7 +67,51 @@ confirm = "confirm"
 elem = "view:stock"
 view = "detail"
 
-# Sample data: the module resource ships none yet (card); this window only points to it once it does.
+# Sample data: the module resource ships none yet (card), so the host makes one generated record (the scope names it: urn:fs-sample:<form>:<n>); replace both with the module's own sample once it ships one.
 [sample]
 seed = 46
 anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "single-record@^1.2.0"
+type = "StockHold"
+count = 1
+
+# Interim words for the window: the host reads only [[message]] rows of the description today (the reader of text objects, texts/*.mf2, is a card in CHECKLIST.md). The text of each key stays defined in texts/; these rows copy it and end with that reader.
+
+[[message]]
+elem = "message:marketplace-title/de"
+key = "marketplace-title"
+lang = "de"
+text = "FreeSynergy Marktplatz"
+
+[[message]]
+elem = "message:marketplace-title/en"
+key = "marketplace-title"
+lang = "en"
+text = "FreeSynergy Marketplace"
+
+[[message]]
+elem = "message:marketplace-empty-title/de"
+key = "marketplace-empty-title"
+lang = "de"
+text = "Nichts zurückgehalten"
+
+[[message]]
+elem = "message:marketplace-empty-title/en"
+key = "marketplace-empty-title"
+lang = "en"
+text = "Nothing held back"
+
+[[message]]
+elem = "message:marketplace-empty-text/de"
+key = "marketplace-empty-text"
+lang = "de"
+text = "Wird Bestand für eine Bestellung zurückgehalten, erscheint er hier."
+
+[[message]]
+elem = "message:marketplace-empty-text/en"
+key = "marketplace-empty-text"
+lang = "en"
+text = "When stock is held back for an order, it shows up here."
