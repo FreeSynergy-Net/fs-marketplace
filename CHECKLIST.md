@@ -6,7 +6,7 @@ These are the open items for this repo.
 
 - [ ] TP-6: the shop itself (Forms): 2D gallery, product page, member chooser, 3D view, price, stock, seller; sample data (3 shops, 20 products, 2 groups with members). Waits for TP-5 (proposal and agreement modules) and the variants cut; the kinds Product and ProductGroup (extend ResourceSpecification) are PLANNED in fs-module-resource, not built
 - [ ] fs-module-resource is not tagged (main 803a5062): pin its tag in scaffold.toml once there is one; until then the blueprint names the sha
-- [ ] Check M1 against the real block catalog: the form single-record@1.2.0 of the module and the blocks `record`, `empty-state`, `partial-notice`; the trigger name `release-requested` is a guess until the Forms side names it (owner: c2, forms)
+- [ ] Check M1 against the real block catalog: the form single-record@1.2.0 of the module and the blocks `detail-page`, `empty-state`, `partial-notice`; the release is a `button` action with `confirm`, and whether `detail-page` has a command slot to put `at` on is open (owner: c2, forms)
 - [ ] Sample data: a fixed sample source in fs-module-resource, then replace the `[sample]` block by a `[[sample.set]]` pointing to it
 - [ ] fs-blueprint catalog knows the module `resource` and the capability `resource` (owner: c1)
 - [ ] The program opens as the command `fs-marketplace`: the starter must start `fs-forms-run` with this blueprint (owner: forms)

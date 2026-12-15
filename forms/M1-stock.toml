@@ -2,7 +2,7 @@
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 15.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-draw/forms/D1-drawing.toml (TP-6, slice M1 of CUT-test-programs-recipes-marketplace).
 # Commands are the keys of the module resource: resource.stock.held (read), resource.stock.release. A release of nothing is unknown-record 404 and reads as "nothing held".
 # Words are text objects in texts/ (en, de).
-# UNVERIFIED against the real block catalog (not run yet): the page layout and the block names below: card in CHECKLIST.md.
+# UNVERIFIED against the real block catalog (not run yet): the block `detail-page` with `single-record@1.2.0` and the button action without `at` (words of fs-forms-layout words.rs): card in CHECKLIST.md.
 schema = 4
 kind = "frontend"
 id = "marketplace-stock"
@@ -40,7 +40,7 @@ navigation = "single"
 [[page.place]]
 elem = "block:stock/main"
 at = "main"
-block = "record"
+block = "detail-page"
 source = 1
 
 [[page.place]]
@@ -58,14 +58,14 @@ block = "partial-notice"
 # The action of the form: give the held stock back.
 [[action]]
 elem = "action:release"
-at = "block:stock/main"
-trigger = "release-requested"
+trigger = "button"
 source = 1
 command = "resource.stock.release"
+confirm = "confirm"
 
 [[view]]
 elem = "view:stock"
-view = "record"
+view = "detail"
 
 # Sample data: the module resource ships none yet (card); this window only points to it once it does.
 [sample]
