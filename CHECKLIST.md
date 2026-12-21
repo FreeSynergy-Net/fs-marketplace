@@ -42,3 +42,5 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. The empty view says why and offers its first step as an action · Today it is text only; no create command fits yet.
 - [ ] 21.12. Windows: the release caller builds the x86_64 MSI (data kind), and the smoke test must start it there
 - [ ] 21.12. Marketplace like an online classifieds site · A marketplace where shops are groups with their own data; every resource has one stock place that all marketplaces ask; outcomes and tickets are shown instead of star ratings
+- [ ] 21.12. Marketplace market edge · committing an intent quantity becomes Stock::hold (code lives in the proposal directory); then the marketplace description
+- [ ] 21.12. Test programs, recipes and marketplace · the design is written but not built
