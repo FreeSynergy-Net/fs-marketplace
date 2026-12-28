@@ -1,6 +1,6 @@
 # forms description of the frontend "marketplace-stock": ONE reservation of stock (single-record@1.2.0 of the module resource) with its release action.
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 15.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-draw/forms/D1-drawing.toml (TP-6, slice M1 of CUT-test-programs-recipes-marketplace).
-# Commands are the keys of the module resource: resource.stock.held (read), resource.stock.release. A release of nothing is unknown-record 404 and reads as "nothing held".
+# Commands are the keys of the module resources: resources.stock.held (read), resources.stock.release. A release of nothing is unknown-record 404 and reads as "nothing held".
 # Words are text objects in texts/ (en, de).
 # UNVERIFIED against the real block catalog (not run yet): the block `detail-page` with `single-record@1.2.0` and the button action without `at` (words of fs-forms-layout words.rs): card in CHECKLIST.md.
 schema = 4
@@ -60,7 +60,7 @@ block = "partial-notice"
 elem = "action:release"
 trigger = "button"
 source = 1
-command = "resource.stock.release"
+command = "resources.stock.release"
 confirm = "confirm"
 
 [[view]]

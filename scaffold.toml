@@ -6,22 +6,22 @@ schema = 2
 name = "marketplace"
 version = "0.0.1"
 skeleton = "0.1.0"
-capability = "resource"
+capability = "resources"
 categories = ["Office", "Network"]
 summary = { en = "A marketplace", de = "Ein Marktplatz" }
 description = { en = "See what is held back for an order and give it back.", de = "Sehen, was für eine Bestellung zurückgehalten ist, und es wieder freigeben." }
 
-# Stock: module resource (repo fs-module-resource, main 803a5062577f6d44552089378c4e0132bead574e, NOT tagged: reference by sha until a tag exists).
-# Contract resource 0.1.0, requires person >= 0.7.0. Capability keys used: resource.stock.hold, resource.stock.release, resource.stock.held.
-# Form single-record@1.2.0 (type StockHold; fields key, item, amount, from, until; action resource.stock.release). Legacy ids (resource.create ...) are not served.
+# Stock: module resources (repo fs-module-resource, main 803a5062577f6d44552089378c4e0132bead574e, NOT tagged: reference by sha until a tag exists).
+# Contract resources 0.1.0, requires person >= 0.7.0. Capability keys used: resources.stock.hold, resources.stock.release, resources.stock.held.
+# Form single-record@1.2.0 (type StockHold; fields key, item, amount, from, until; action resources.stock.release). Legacy ids (resources.create ...) are not served.
 [[module]]
-name = "resource"
+name = "resources"
 kind = "standard"
 version = "0.0.1"
 
 [[type]]
 name = "StockHold"
-module = "resource"
+module = "resources"
 
 [[frontend]]
 standard = "marketplace-stock"
