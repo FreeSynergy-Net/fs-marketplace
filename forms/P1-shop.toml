@@ -1,0 +1,142 @@
+# forms description of the frontend "marketplace-shop": the products and the product groups of the module `resources` (kinds `product` and `product-group`, sheet vg3 of fs-module-resource a72ad46d).
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 28.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-draw/forms/D1-drawing.toml and forms/M1-stock.toml (TP-6 slice P1 of CUT-test-programs-recipes-marketplace).
+# What the two kinds hold: product = name, gtin, sku, mpn, brand, group (a reference to its product group); product group = name, varies_by (the axes members differ in), product_group_id. Price, stock, condition and place are NOT in these kinds: they live in the seller's resource and come with the next slice (stock asked at the source).
+# This slice shows: the list of products with the detail page of one product (its group named by the `group` field), and the list of groups with the detail page of one group (the `varies_by` axes). The member chooser, the 3D view, the price, the stock and the order are cards in CHECKLIST.md.
+# Words are text objects in texts/ (en, de).
+# UNVERIFIED against the real block catalog (not run yet): the blocks `grid`, `detail-page`, `empty-state`, `partial-notice` with these scopes: card in CHECKLIST.
+schema = 4
+kind = "frontend"
+id = "marketplace-shop"
+extends = "net.freesynergy.Marketplace"
+exec = "fs-forms-run"
+title = "marketplace-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "resources@>=0.1.0, <0.2.0"
+
+# Source 1: the products (one row per product: name, gtin, brand).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "resources@>=0.1.0, <0.2.0"
+type = "Product"
+scope = "rows"
+
+# Source 2: one product (every field), the id comes from the selected row of source 1.
+[[source]]
+elem = "source:2"
+n = 2
+contract = "resources@>=0.1.0, <0.2.0"
+type = "Product"
+scope = "single-record"
+
+# Source 3: the product groups (one row per group: name, the axes members differ in).
+[[source]]
+elem = "source:3"
+n = 3
+contract = "resources@>=0.1.0, <0.2.0"
+type = "ProductGroup"
+scope = "rows"
+
+# Source 4: one product group (every field), the id comes from the selected row of source 3.
+[[source]]
+elem = "source:4"
+n = 4
+contract = "resources@>=0.1.0, <0.2.0"
+type = "ProductGroup"
+scope = "single-record"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:products"
+page = "products"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:products/list"
+at = "side"
+block = "grid"
+source = 1
+
+[[page.place]]
+elem = "block:products/main"
+at = "main"
+block = "detail-page"
+source = 2
+
+[[page.place]]
+elem = "block:products/empty"
+at = "empty"
+block = "empty-state"
+title = "marketplace-products-empty-title"
+text = "marketplace-products-empty-text"
+
+[[page.place]]
+elem = "block:products/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page]]
+elem = "page:groups"
+page = "groups"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:groups/list"
+at = "side"
+block = "grid"
+source = 3
+
+[[page.place]]
+elem = "block:groups/main"
+at = "main"
+block = "detail-page"
+source = 4
+
+[[page.place]]
+elem = "block:groups/empty"
+at = "empty"
+block = "empty-state"
+title = "marketplace-groups-empty-title"
+text = "marketplace-groups-empty-text"
+
+[[page.place]]
+elem = "block:groups/partial"
+at = "partial"
+block = "partial-notice"
+
+[[view]]
+elem = "view:products"
+view = "list"
+
+[[view]]
+elem = "view:groups"
+view = "list"
+
+# Sample data: the module resource ships none yet (card): the host makes generated records of the two kinds, replace the sets by the module's own sample once it ships (3 shops, 20 products, 2 groups with members).
+[sample]
+seed = 47
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "rows@^1.0.0"
+type = "Product"
+count = 8
+
+[[sample.set]]
+source = 3
+form = "rows@^1.0.0"
+type = "ProductGroup"
+count = 2

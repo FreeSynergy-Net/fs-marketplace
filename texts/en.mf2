@@ -2,3 +2,7 @@
 marketplace-title = FreeSynergy Marketplace
 marketplace-empty-title = Nothing held back
 marketplace-empty-text = When stock is held back for an order, it shows up here.
+marketplace-products-empty-title = No products yet
+marketplace-products-empty-text = Products that shops offer show up here, with their group and their code.
+marketplace-groups-empty-title = No product groups yet
+marketplace-groups-empty-text = A group gathers products that differ in colour, size or material.

@@ -2,3 +2,7 @@
 marketplace-title = FreeSynergy Marktplatz
 marketplace-empty-title = Nichts zurückgehalten
 marketplace-empty-text = Wird Bestand für eine Bestellung zurückgehalten, erscheint er hier.
+marketplace-products-empty-title = Noch keine Produkte
+marketplace-products-empty-text = Produkte, die Shops anbieten, erscheinen hier mit ihrer Gruppe und ihrem Code.
+marketplace-groups-empty-title = Noch keine Produktgruppen
+marketplace-groups-empty-text = Eine Gruppe fasst Produkte zusammen, die sich in Farbe, Größe oder Material unterscheiden.
