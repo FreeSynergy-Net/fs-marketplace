@@ -13,13 +13,13 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "resource@>=0.1.0, <0.2.0"
+contract = "resources@>=0.1.0, <0.2.0"
 
 # Source 1: one reservation (key, item, amount, from, until).
 [[source]]
 elem = "source:1"
 n = 1
-contract = "resource@>=0.1.0, <0.2.0"
+contract = "resources@>=0.1.0, <0.2.0"
 type = "StockHold"
 scope = "urn:fs-sample:single-record@1.3.0:1"
 
@@ -67,7 +67,7 @@ confirm = "confirm"
 elem = "view:stock"
 view = "detail"
 
-# Sample data: the module resource ships none yet (card), so the host makes one generated record (the scope names it: urn:fs-sample:<form>:<n>); replace both with the module's own sample once it ships one.
+# Sample data: the module resources ships none yet (card), so the host makes one generated record (the scope names it: urn:fs-sample:<form>:<n>); replace both with the module's own sample once it ships one.
 [sample]
 seed = 46
 anchor = { month = "2026-12", zone = "Europe/Berlin" }
