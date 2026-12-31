@@ -3,11 +3,9 @@
 # Commands are the keys of the module resource: resource.stock.held (read), resource.stock.release. A release of nothing is unknown-record 404 and reads as "nothing held".
 # Words are text objects in texts/ (en, de).
 # UNVERIFIED against the real block catalog (not run yet): the block `detail-page` with `single-record@1.2.0` and the button action without `at` (words of fs-forms-layout words.rs): card in CHECKLIST.md.
-schema = 4
-kind = "frontend"
-id = "marketplace-stock"
+format = "fsf/1"
+name = "marketplace-stock"
 extends = "net.freesynergy.Marketplace"
-exec = "fs-forms-run"
 title = "marketplace-title"
 style = "default"
 
